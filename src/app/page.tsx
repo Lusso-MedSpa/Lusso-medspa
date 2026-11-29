@@ -9,16 +9,18 @@ import { ArrowUpRight } from "lucide-react";
 export default function Home() {
     const featuredSlugs = [
         "botox-treatment",
-        "dermal-fillers",
         "prp-prf",
         "laser-hair-removal",
         "co2-fractional-laser",
-        "skinvive",
     ];
     const featuredTreatments = featuredSlugs
         .map((slug) => treatments.find((treatment) => treatment.slug === slug))
         .filter((treatment): treatment is (typeof treatments)[number] => Boolean(treatment));
 
+    const injections = ["botox-treatment", "dysport-treatment", "dermal-fillers", "skinvive"].map(slug => treatments.find(t => t.slug === slug)!).map(t => t.slug === "dermal-fillers" ? {...t, title: "Filler"} : t.slug === "skinvive" ? {...t, title: "Skinvive", description: "A hyaluronic acid treatment for smoother-looking skin"} : t).concat([
+        {slug: "sculptra", title: "Sculptra", category: "Injectables & Regenerative Treatments", description: "An injectable treatment that stimulates collagen and gradually softens the look of facial wrinkles", image: "/treatments/skulptra.png", benefits: []},
+        {slug: "restylane", title: "Restylane", category: "Injectables & Regenerative Treatments", description: "A collection of hyaluronic acid fillers that can add volume, soften facial folds, and enhance lips.", image: "/treatments/restyline.jpeg", benefits: []}
+    ]);
     return (
         <main className="lusso-home">
             <section className="lusso-hero">
@@ -45,14 +47,14 @@ export default function Home() {
             <section className="luxury-glow mx-auto max-w-7xl px-6 py-20">
                 <FadeIn>
                     <div className="mb-10 text-center">
-                        <p className="text-sm font-medium uppercase tracking-[0.3em] text-rose-500">Services</p>
+                        <p className="text-sm font-medium uppercase tracking-[0.3em] text-white">Services</p>
                         <h2 className="mt-3 font-serif text-3xl font-semibold text-stone-900 md:text-4xl">Popular Treatments</h2>
                     </div>
                 </FadeIn>
                 <div className="grid gap-8 md:grid-cols-3">
                     {featuredTreatments.map((treatment, index) => (
                         <FadeIn key={treatment.slug} delay={index * 0.1}>
-                            <TreatmentCard treatment={treatment} />
+                            <TreatmentCard treatment={treatment.slug === "botox-treatment" ? {...treatment, title: "Injections", image: "/treatments/biostimulators.webp"} : treatment} subcategories={treatment.slug === "botox-treatment" ? injections : undefined} />
                         </FadeIn>
                     ))}
                 </div>
