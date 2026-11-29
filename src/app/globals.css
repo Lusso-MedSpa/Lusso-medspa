@@ -277,3 +277,6 @@ main .rounded-full{border-radius:3px}
     transform: none;
   }
 }
+
+/* Keep mobile social icons independent of menu text links. */
+@media(max-width:900px){.lusso-mobile-nav>a[aria-label="Instagram"]{display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid #a8a29b99;margin:1rem 0 0;flex-shrink:0}}
