@@ -9,9 +9,11 @@ import { ArrowUpRight } from "lucide-react";
 export default function Home() {
     const featuredSlugs = [
         "botox-treatment",
+        "dermal-fillers",
         "prp-prf",
         "laser-hair-removal",
         "co2-fractional-laser",
+        "skinvive",
     ];
     const featuredTreatments = featuredSlugs
         .map((slug) => treatments.find((treatment) => treatment.slug === slug))
@@ -54,7 +56,7 @@ export default function Home() {
                 <div className="grid gap-8 md:grid-cols-3">
                     {featuredTreatments.map((treatment, index) => (
                         <FadeIn key={treatment.slug} delay={index * 0.1}>
-                            <TreatmentCard treatment={treatment.slug === "botox-treatment" ? {...treatment, title: "Injections", image: "/treatments/biostimulators.webp"} : treatment} subcategories={treatment.slug === "botox-treatment" ? injections : undefined} />
+                            <TreatmentCard treatment={treatment.slug === "botox-treatment" ? {...treatment, title: "Injections", image: "/treatments/biostimulators.webp"} : treatment} showDetails={false} subcategories={treatment.slug === "botox-treatment" ? injections : undefined} />
                         </FadeIn>
                     ))}
                 </div>
