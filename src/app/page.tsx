@@ -19,7 +19,7 @@ export default function Home() {
         .map((slug) => treatments.find((treatment) => treatment.slug === slug))
         .filter((treatment): treatment is (typeof treatments)[number] => Boolean(treatment));
 
-    const injections = ["botox-treatment", "dysport-treatment", "dermal-fillers", "skinvive"].map(slug => treatments.find(t => t.slug === slug)!).map(t => t.slug === "dermal-fillers" ? {...t, title: "Filler", image: "/treatments/filler.webp"} : t.slug === "skinvive" ? {...t, title: "Skinvive", image: "/treatments/skinvive.png", description: "A hyaluronic acid treatment for smoother-looking skin"} : t).concat([
+    const injections = ["botox-treatment", "dysport-treatment", "dermal-fillers", "skinvive"].map(slug => treatments.find(t => t.slug === slug)!).map(t => t.slug === "dermal-fillers" ? {...t, title: "Filler", image: "/treatments/lips+.PNG"} : t.slug === "skinvive" ? {...t, title: "Skinvive", image: "/treatments/skinvive.png", description: "A hyaluronic acid treatment for smoother-looking skin"} : t).concat([
         {slug: "sculptra", title: "Sculptra", category: "Injectables & Regenerative Treatments", description: "An injectable treatment that stimulates collagen and gradually softens the look of facial wrinkles", image: "/treatments/skulptra.png", benefits: []},
         {slug: "restylane", title: "Restylane", category: "Injectables & Regenerative Treatments", description: "A collection of hyaluronic acid fillers that can add volume, soften facial folds, and enhance lips.", image: "/treatments/restyline.jpeg", benefits: []}
     ]);
