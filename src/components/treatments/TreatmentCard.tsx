@@ -9,9 +9,10 @@ import type { Treatment } from "@/data/treatments";
 type Props = {
     treatment: Treatment;
     subcategories?: Treatment[];
+    showDetails?: boolean;
 };
 
-export default function TreatmentCard({ treatment, subcategories }: Props) {
+export default function TreatmentCard({ treatment, subcategories, showDetails = true }: Props) {
     const [open, setOpen] = useState(false);
     const [selected, setSelected] = useState<Treatment>(treatment);
     const dialog = useRef<HTMLDialogElement>(null);
@@ -68,7 +69,7 @@ export default function TreatmentCard({ treatment, subcategories }: Props) {
                 </h3>
 
                 {open && <div className="lusso-treatment-description">
-                    {subcategories ? <div className="space-y-6">{subcategories.map(item => <section key={item.slug} className="space-y-3"><div className="relative h-48 overflow-hidden rounded-xl"><Image src={item.image} alt={item.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" style={{objectPosition: "center 62%"}} /></div><h4 className="font-serif text-xl">{item.title}</h4><p>{item.description}</p><button type="button" className="underline underline-offset-4" onClick={() => details(item)}>View more details</button></section>)}</div> : <><p>{treatment.description}</p><button type="button" className="mt-4 underline underline-offset-4" onClick={() => details(treatment)}>View more details</button></>}
+                    {subcategories ? <div className="space-y-6">{subcategories.map(item => <details key={item.slug} className="space-y-3"><summary className="cursor-pointer font-serif text-xl">{item.title}</summary><div className="relative h-48 overflow-hidden rounded-xl"><Image src={item.image} alt={item.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" style={{objectPosition: "center 62%"}} /></div><p>{item.description}</p><button type="button" className="underline underline-offset-4" onClick={() => details(item)}>View more details</button></details>)}</div> : <><p>{treatment.description}</p>{showDetails && <button type="button" className="mt-4 underline underline-offset-4" onClick={() => details(treatment)}>View more details</button>}</>}
                     {!subcategories && treatment.highlight && <strong>{treatment.highlight}</strong>}
                 </div>}
             </div>
