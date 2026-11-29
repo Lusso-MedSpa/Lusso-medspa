@@ -178,7 +178,7 @@ export const treatments: Treatment[] = [
   },
   {
     "slug": "laser-hair-removal",
-    "title": "Laser Hair Removal — Motus PRO",
+    "title": "Pain Free Hair Laser Removal",
     "category": "Laser Treatments",
     "description": "Motus PRO combines Alexandrite 755 nm and Nd:YAG 1064 nm wavelengths. Its Moveo HR mode uses repeated passes to gradually heat unwanted hair, while contact delivery supports a comfortable treatment experience across a range of skin tones. Individual sensitivity can vary.",
     "image": "/treatments/motuspro.png",
