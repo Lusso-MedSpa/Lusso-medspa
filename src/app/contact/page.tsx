@@ -48,7 +48,7 @@ export default function ContactPage() {
                                 <span className="font-medium text-stone-900">Hours:</span>{" "}
                                 Mon - Sat, 9:00 - 19:00; Sunday: By appointment only
                             </p>
-                            <p><a href="https://www.instagram.com/lusso_medspa?stkn=MWxhZDI0Ymt4M28zNw==" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+                            <p><a href="https://www.instagram.com/lusso_medspa?stkn=MWxhZDI0Ymt4M28zNw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-400/60"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/></svg></a></p>
                             {siteConfig.googleReviewUrl ? <a
                                 href={siteConfig.googleReviewUrl}
                                 target="_blank"
