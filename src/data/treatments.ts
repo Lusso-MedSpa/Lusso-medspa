@@ -181,7 +181,6 @@ export const treatments: Treatment[] = [
     "title": "Laser Hair Removal — Motus PRO",
     "category": "Laser Treatments",
     "description": "Motus PRO combines Alexandrite 755 nm and Nd:YAG 1064 nm wavelengths. Its Moveo HR mode uses repeated passes to gradually heat unwanted hair, while contact delivery supports a comfortable treatment experience across a range of skin tones. Individual sensitivity can vary.",
-    "highlight": "This is pain free.",
     "image": "/treatments/motuspro.png",
     "imageFit": "contain",
     "detailImage": "/treatments/motuspro.png",
@@ -204,7 +203,7 @@ export const treatments: Treatment[] = [
   },
   {
     "slug": "co2-fractional-laser",
-    "title": "CO₂ Fractional Laser / CoolPeel® — Tetra PRO",
+    "title": "CO₂ Fractional Laser / CoolPeel® — Deka Tetra PRO",
     "category": "Laser Treatments",
     "description": "Tetra PRO is a customizable CO₂ resurfacing platform. Fractional CO₂ settings may address texture, fine lines, sun damage, enlarged pores, and acne-scar concerns, while CoolPeel® offers superficial resurfacing designed to limit unnecessary thermal damage and minimize downtime. Treatment intensity and recovery vary.",
     "image": "/treatments/co2laser.png",
