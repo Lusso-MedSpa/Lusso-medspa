@@ -1,16 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { motion } from "framer-motion";
+import { siteConfig } from "@/config/site";
 import type { Treatment } from "@/data/treatments";
 
 type Props = {
     treatment: Treatment;
+    subcategories?: Treatment[];
 };
 
-export default function TreatmentCard({ treatment }: Props) {
+export default function TreatmentCard({ treatment, subcategories }: Props) {
     const [open, setOpen] = useState(false);
+    const [selected, setSelected] = useState<Treatment>(treatment);
+    const dialog = useRef<HTMLDialogElement>(null);
+    const details = (item: Treatment) => { setSelected(item); dialog.current?.showModal(); };
 
     return (
         <motion.article
@@ -63,10 +68,15 @@ export default function TreatmentCard({ treatment }: Props) {
                 </h3>
 
                 {open && <div className="lusso-treatment-description">
-                    <p>{treatment.description}</p>
-                    {treatment.highlight && <strong>{treatment.highlight}</strong>}
+                    {subcategories ? <div className="space-y-6">{subcategories.map(item => <section key={item.slug} className="space-y-3"><div className="relative h-48 overflow-hidden rounded-xl"><Image src={item.image} alt={item.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" style={{objectPosition: "center 62%"}} /></div><h4 className="font-serif text-xl">{item.title}</h4><p>{item.description}</p><button type="button" className="underline underline-offset-4" onClick={() => details(item)}>View more details</button></section>)}</div> : <><p>{treatment.description}</p><button type="button" className="mt-4 underline underline-offset-4" onClick={() => details(treatment)}>View more details</button></>}
+                    {!subcategories && treatment.highlight && <strong>{treatment.highlight}</strong>}
                 </div>}
             </div>
+            <dialog ref={dialog} className="m-auto w-[min(90vw,36rem)] max-h-[85vh] overflow-auto rounded-2xl bg-[#e8d6c8] p-6 text-stone-900 backdrop:bg-black/50" aria-label="Treatment details">
+                <div className="relative h-56 overflow-hidden rounded-xl"><Image src={selected.image} alt={selected.title} fill sizes="90vw" className="object-contain" /></div>
+                <h3 className="mt-4 font-serif text-2xl">{selected.title}</h3><p className="mt-3 leading-7">{selected.description}</p>
+                <div className="mt-6 flex flex-wrap gap-3">{selected.slug !== "exosome-therapy" && <a href={siteConfig.bookingUrl} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#765448] px-5 py-3 text-white">Book Appointment</a>}<button type="button" onClick={() => dialog.current?.close()} className="rounded-full border border-[#765448] px-5 py-3">Close</button></div>
+            </dialog>
         </motion.article>
     );
 }
