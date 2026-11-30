@@ -282,4 +282,4 @@ main .rounded-full{border-radius:3px}
 @media(max-width:900px){.lusso-mobile-nav>a[aria-label="Instagram"]{display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid #a8a29b99;margin:1rem 0 0;flex-shrink:0}}
 
 /* Warm golden-orange treatment accents */
-.lusso-treatment-card p.text-rose-500,.lusso-treatment-trigger span:last-child{color:#a96012;}
+.lusso-treatment-card p.text-rose-500,.lusso-treatment-trigger span:last-child{color:#984509;}
