@@ -11,12 +11,13 @@ export default function Footer() {
                         Luxury aesthetic treatments designed to help you feel confident,
                         refreshed, and naturally radiant.
                     </p>
+                    <div className="mt-5 flex items-center gap-3">
                     <a
                         href="https://www.instagram.com/lusso_medspa?stkn=MWxhZDI0Ymt4M28zNw=="
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Lusso MedSpa on Instagram"
-                        className="mt-5 inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-400/60 text-stone-800 transition hover:-translate-y-0.5 hover:border-stone-900 hover:bg-stone-900 hover:text-white"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-400/60 text-stone-800 transition hover:-translate-y-0.5 hover:border-stone-900 hover:bg-stone-900 hover:text-white"
                     >
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
                             <rect width="18" height="18" x="3" y="3" rx="5" ry="5" />
@@ -24,6 +25,16 @@ export default function Footer() {
                             <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                         </svg>
                     </a>
+                    <a
+                        href="https://www.facebook.com/people/Lusso-Medspa/pfbid02EeZRvKyP6V9aXc8P2NS2qo3MdyjDjQwLqc6LMoLgt314T57yKzMQr6KxWGghSmuUl/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Lusso MedSpa on Facebook"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-400/60 text-stone-800 transition hover:-translate-y-0.5 hover:border-stone-900 hover:bg-stone-900 hover:text-white"
+                    >
+                        <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true"><path d="M14 21v-8h2.7l.4-3H14V8c0-.9.3-1.5 1.6-1.5H17V3.8c-.3 0-1.2-.1-2.3-.1-2.5 0-4.2 1.5-4.2 4.3v2H8v3h2.5v8z"/></svg>
+                    </a>
+                    </div>
                 </div>
 
                 <div>
