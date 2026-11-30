@@ -29,14 +29,14 @@ export default function TreatmentCard({ treatment, subcategories, showDetails = 
                 <div className="absolute -bottom-12 -right-12 h-48 w-48 rounded-full bg-stone-200/70 blur-3xl" />
             </div>
 
-            <div className="relative h-64 overflow-hidden bg-stone-200">
+            <div className={`relative h-64 overflow-hidden ${treatment.image === "/treatments/Injections.jpeg" ? "bg-[#e9c9a1]" : "bg-stone-200"}`}>
                 <Image
                     src={treatment.image}
                     alt={treatment.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
                     style={{
-                        objectPosition: ({
+                        objectPosition: treatment.image === "/treatments/Injections.jpeg" ? "center" : ({
                             "botox-treatment": "center 64%",
                             "dysport-treatment": "center 60%",
                             "dermal-fillers": "center 61%",
@@ -45,7 +45,7 @@ export default function TreatmentCard({ treatment, subcategories, showDetails = 
                             "co2-fractional-laser": "center 64%",
                         } as Record<string, string>)[treatment.slug] ?? "center",
                     }}
-                    className="object-cover transition-transform duration-700 group-hover:scale-105 group-hover:brightness-105"
+                    className={treatment.image === "/treatments/Injections.jpeg" ? "object-contain" : "object-cover transition-transform duration-700 group-hover:scale-105 group-hover:brightness-105"}
                 />
                 <div
                     className="absolute inset-0 bg-gradient-to-t from-black/35 via-black/5 to-transparent opacity-0 group-hover:opacity-100"/>
